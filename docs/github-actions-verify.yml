@@ -1,0 +1,17 @@
+name: verify
+on: [push, pull_request]
+jobs:
+  baseline-must-fail:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node verifier/verify.mjs --mode=baseline && exit 1 || true
+  solution-must-pass:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: bash solution/apply.sh && node verifier/verify.mjs --mode=solution
